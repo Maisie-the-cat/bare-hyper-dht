@@ -23,7 +23,7 @@ function ready () {
       if (err) throw err
       console.log(value.toString())
       
-      seq += 1 // seq must be incremented when updating immutable data
+      seq += 1 
 
       nodes[4].mutable.put(
         Buffer.from('goodbye :D'),
