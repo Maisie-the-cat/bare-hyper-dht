@@ -1,14 +1,14 @@
 const test = require('brittle')
-const DHT = require('../..')
-const LegacyDHT = require('hyperdht-legacy')
+const HyperDHT = require('../..')
+const HyperDHT6331 = require('hyperdht-6-33-1')
 const { swarm } = require('../helpers')
 
-test('fast-open compatibility - legacy initiator and new responder', async function (t) {
-  await compatible(t, LegacyDHT, DHT, false)
+test('fast-open compatibility - 6.33.1 initiator and current responder', async function (t) {
+  await compatible(t, HyperDHT6331, HyperDHT, false)
 })
 
-test('fast-open compatibility - new initiator and legacy responder', async function (t) {
-  await compatible(t, DHT, LegacyDHT, true)
+test('fast-open compatibility - current initiator and 6.33.1 responder', async function (t) {
+  await compatible(t, HyperDHT, HyperDHT6331, true)
 })
 
 async function compatible(t, Initiator, Responder, coordinated) {
